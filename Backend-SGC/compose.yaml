@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sgc-postgres
+    environment:
+      POSTGRES_DB: sgcdb
+      POSTGRES_USER: sgc
+      POSTGRES_PASSWORD: sgc123
+    ports:
+      - "5432:5432"
+    volumes:
+      - sgc_pg_data:/var/lib/postgresql/data
+
+volumes:
+  sgc_pg_data:
